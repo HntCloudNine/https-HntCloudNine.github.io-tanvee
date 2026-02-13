@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tanvee</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family:Verdana;
+}
+
+/* stars background */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+}
+
+/* neon text */
+.name{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:80px;
+  color:#ffb6f2;
+  text-shadow:
+    0 0 10px #ff66cc,
+    0 0 20px #ff33aa,
+    0 0 40px #ff0099,
+    0 0 80px #ff0099;
+  animation:float 4s ease-in-out infinite alternate;
+}
+
+/* floating motion */
+@keyframes float{
+  from{ transform:translate(-50%,-48%) scale(1);}
+  to{ transform:translate(-50%,-52%) scale(1.05);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div class="name" id="name">Tanvee</div>
+
+<script>
+/* stars */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let w=canvas.width=window.innerWidth;
+let h=canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<200;i++){
+ stars.push({x:Math.random()*w,y:Math.random()*h,s:Math.random()*2});
+}
+
+function draw(){
+ ctx.fillStyle="black";
+ ctx.fillRect(0,0,w,h);
+
+ ctx.fillStyle="white";
+ stars.forEach(st=>{
+   ctx.globalAlpha=Math.random();
+   ctx.fillRect(st.x,st.y,st.s,st.s);
+ });
+ requestAnimationFrame(draw);
+}
+draw();
+
+/* tilt effect */
+document.addEventListener("mousemove",e=>{
+ let x=(e.clientX/w-0.5)*20;
+ let y=(e.clientY/h-0.5)*20;
+ document.getElementById("name").style.transform=
+ `translate(calc(-50% + ${x}px),calc(-50% + ${y}px))`;
+});
+</script>
+
+</body>
+</html>
